@@ -1,38 +1,108 @@
+
 import { useState } from "react";
 import image1 from "../assets/image1.png";
+
+const services = [
+  {
+    id: 1,
+    number: "01",
+    title: "UI/UX & Product Design",
+    icon: "✳",
+    description:
+      "Intuitive, user-centered wireframes, design systems, and prototypes built for engagement and conversion.",
+    items: [
+      "Website Design",
+      "Static HTML Website Design",
+      "WordPress CMS Website Design",
+      "Wix Website Design",
+      "Website Redesign",
+      "Responsive Website Design",
+      "Quick/Urgent Website Design",
+      "UI/UX Design (Web & Mobile)",
+      "Product Design Systems",
+      "Wireframing & Prototyping",
+      "Interaction & Motion Design",
+      "User Experience Optimization",
+    ],
+  },
+  {
+    id: 2,
+    number: "02",
+    title: "Web & Application Development",
+    icon: "</>",
+    description:
+      "Scalable websites and applications built with modern technologies for performance, reliability, and growth.",
+    items: [
+      "Website Development",
+      "Web Application Development",
+      "React Development",
+      "Next.js Development",
+      "Python Development",
+      "Django Development",
+      "PHP Development",
+      "API Development",
+    ],
+  },
+  {
+    id: 3,
+    number: "03",
+    title: "eCommerce & Conversion Systems",
+    icon: "🛒",
+    description:
+      "Conversion-focused eCommerce experiences designed to help businesses sell and grow online.",
+    items: [
+      "Shopify Development",
+      "WooCommerce Development",
+      "Magento Development",
+      "eCommerce Website Design",
+      "Online Store Development",
+      "Conversion Optimization",
+    ],
+  },
+  {
+    id: 4,
+    number: "04",
+    title: "AI & Agentic Solutions",
+    icon: "⌘",
+    description:
+      "Intelligent AI-powered solutions designed to automate workflows and improve business processes.",
+    items: [
+      "AI Solutions",
+      "AI Automation",
+      "AI Agents",
+      "Chatbot Development",
+      "Custom AI Applications",
+      "AI Integration",
+    ],
+  },
+];
 
 function Services() {
   const [openService, setOpenService] = useState(null);
 
-  // Open clicked service, or close it if it is already open
-  const handleServiceClick = (serviceNumber) => {
-    setOpenService(openService === serviceNumber ? null : serviceNumber);
+  const handleServiceClick = (serviceId) => {
+    setOpenService((current) =>
+      current === serviceId ? null : serviceId
+    );
   };
 
   return (
     <section className="relative">
-      {/* =========================
-                BACKGROUND IMAGE
-            ========================== */}
+      {/* Background Image */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <img
           src={image1}
-          alt="Services"
+          alt="Creative and engineering services"
           className="h-full w-full object-cover object-center"
         />
 
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
-      {/* =========================
-                SCROLLING CONTENT    
-            ========================== */}
-      <div className="relative z-10 mt-[100vh]">
-        {/* =========================
-                    SERVICES INTRO
-                ========================== */}
-        <div className="mx-auto max-w-7xl px-6 py-32 text-black">
+      {/* Scrolling Content */}
+      <div className="relative z-10 -mt-[100vh]">
+        {/* Services Introduction */}
+        <div className="mx-auto max-w-7xl px-6 py-32">
           <p className="mb-8 text-sm font-semibold tracking-[4px] text-[#c9f31d]">
             // SERVICES
           </p>
@@ -45,278 +115,72 @@ function Services() {
             Creative & Engineering Services
           </p>
 
-          <p className="mt-10 max-w-4xl text-xl leading-relaxed text-white">
+          <p className="mt-10 max-w-4xl text-lg leading-relaxed text-white md:text-xl">
             End-to-end digital solutions crafted with precision—from user
-            research and bespoke interface design to robust backend architecture
-            and growth campaigns.
+            research and bespoke interface design to robust backend
+            architecture and growth campaigns.
           </p>
         </div>
 
-        {/* =========================
-                    WHITE SERVICES PANEL
-                ========================== */}
+        {/* Services Panel */}
         <div className="bg-white text-black">
           <div className="mx-auto max-w-7xl px-6 py-24">
-            {/* ==================================================
-                            SERVICE 01
-                        ================================================== */}
-            <div className="pb-4">
-              {/* SERVICE HEADER */}
-              <button
-                type="button"
-                onClick={() => handleServiceClick(1)}
-                className="mx-auto flex w-full max-w-3xl cursor-pointer border border-black/50  items-center justify-between rounded-full bg-white  px-8 py-5 text-lef text-black transition-all duration-300"
-              >
-                <div className="flex items-center gap-6 cursor-default">
-                  <span className="text-xl font-bold text-[#000000]">01</span>
+            {services.map((service) => {
+              const isOpen = openService === service.id;
+              const contentId = `service-content-${service.id}`;
 
-                  <span className="text-xl font-semibold md:text-2xl ">
-                    UI/UX & Product Design
-                  </span>
-                </div>
-
-                <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#010100] text-white ition-transform duration-300 ${
-                    openService === 1 ? "rotate-180" : ""
-                  }`}
+              return (
+                <div
+                  key={service.id}
+                  className="border-b border-black/10 py-5"
                 >
-                  📺
-                </span>
-              </button>
-
-              {/* SERVICE CONTENT */}
-              {openService === 1 && (
-                <div className="mt-8">
-                  {/* Description */}
-                  <div className="mx-auto max-w-1xl text-center">
-                    <p className="text-sm leading-6  text-black/60 md:text-base">
-                      Intuitive, user-centered wireframes, design systems, and
-                      prototypes built for engagement and conversion.
-                    </p>
-                  </div>
-
-                  {/* Service links */}
-                  <div className="mx-auto mt-8 grid max-w-2xl gap-3 md:grid-cols-2 cursor-default">
-                    <ServiceLink title="Website Design " />
-
-                    <ServiceLink title="Static HTML Website Design" />
-
-                    <ServiceLink title="WordPress CMS Website Design" />
-
-                    <ServiceLink title="Wix Website Design" />
-
-                    <ServiceLink title="Website Redesign" />
-
-                    <ServiceLink title="Responsive Website Design" />
-
-                    <ServiceLink title="Quick/Urgent Website Design" />
-
-                    <ServiceLink title="UI/UX Design (Web & Mobile)" />
-
-                    <ServiceLink title="Product Design Systems" />
-
-                    <ServiceLink title="Wireframing & Prototyping" />
-
-                    <ServiceLink title="Interaction & Motion Design" />
-
-                    <ServiceLink title="User Experience Optimization" />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* ==================================================
-                            SERVICE 02
-                        ================================================== */}
-            <div className="py-4">
-              {/* SERVICE HEADER */}
-              <button
-                type="button"
-                onClick={() => handleServiceClick(2)}
-                className="mx-auto flex w-full max-w-3xl border cursor-pointer border-black/50  items-center justify-between rounded-full bg-white  px-8 py-5 text-lef text-black transition-all duration-300"
-              >
-                <div className="flex items-center gap-6">
-                  <span className="text-xl font-bold text-[#ffffff]">02</span>
-
-                  <span className="text-xl font-semibold md:text-2xl">
-                    Web & Application Development
-                  </span>
-                </div>
-
-                <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#111211] text-white transition-transform duration-300 ${
-                    openService === 2 ? "rotate-180" : ""
-                  }`}
-                >
-                  {"</>"}
-                </span>
-              </button>
-
-              {/* SERVICE CONTENT */}
-              {openService === 2 && (
-                <div className="mt-8 ">
-                  <div className="mx-auto max-w-2xl text-center">
-                    <p className="text-sm leading-6  text-black/60 md:text-base">
-                      Scalable websites and applications built with modern
-                      technologies for performance, reliability, and growth.
-                    </p>
-                  </div>
-
-                  <div className="mx-auto mt-8  grid max-w-2xl gap-3 md:grid-cols-2 cursor-default">
-                    <ServiceLink title="Website Development" />
-
-                    <ServiceLink title="Web Application Development" />
-
-                    <ServiceLink title="React Development" />
-
-                    <ServiceLink title="Next.js Development" />
-
-                    <ServiceLink title="Python Development" />
-
-                    <ServiceLink title="Django Development" />
-
-                    <ServiceLink title="PHP Development" />
-
-                    <ServiceLink title="API Development" />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* ==================================================
-                            SERVICE 03
-                        ================================================== */}
-            <div className=" py-4">
-              {/* SERVICE HEADER */}
-              <button
-                type="button"
-                onClick={() => handleServiceClick(3)}
-                className="mx-auto flex w-full  cursor-pointer max-w-3xl border border-black/50  items-center justify-between rounded-full bg-white  px-8 py-5 text-lef text-black transition-all duration-300"
-              >
-                <div className="flex items-center gap-6">
-                  <span className="text-xl font-bold text-[#000000]">03</span>
-
-                  <span className="text-xl font-semibold md:text-2xl">
-                    eCommerce & Conversion Systems
-                  </span>
-                </div>
-
-                <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#161713] text-black transition-transform duration-300 ${
-                    openService === 3 ? "rotate-180" : ""
-                  }`}
-                >
-                  🛒
-                </span>
-              </button>
-
-              {/* SERVICE CONTENT */}
-              {openService === 3 && (
-                <div className="mt-8">
-                  <div className="mx-auto max-w-2xl text-center">
-                    <p className="text-sm leading-6 text-black/60 md:text-base">
-                      Conversion-focused eCommerce experiences designed to help
-                      businesses sell and grow online.
-                    </p>
-                  </div>
-
-                  <div className="mx-auto mt-8 grid max-w-2xl gap-3 md:grid-cols-2 cursor-default">
-                    <ServiceLink title="Shopify Development" />
-
-                    <ServiceLink title="WooCommerce Development" />
-
-                    <ServiceLink title="Magento Development" />
-
-                    <ServiceLink title="eCommerce Website Design" />
-
-                    <ServiceLink title="Online Store Development" />
-
-                    <ServiceLink title="Conversion Optimization" />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* ==================================================
-                            SERVICE 04
-                        ================================================== */}
-            <div className="py-4">
-              {/* SERVICE HEADER */}
-              <button
-                type="button"
-                onClick={() => handleServiceClick(4)}
-                className="mx-auto flex w-full max-w-3xl cursor-pointer border border-black/50  items-center justify-between rounded-full bg-white  px-8 py-5 text-lef text-black transition-all duration-300"
-              >
-                <div className="flex items-center gap-6">
-                  <span className="text-xl font-bold text-[#000000]">04</span>
-
-                  <span className="text-xl font-semibold md:text-2xl">
-                    AI & Agentic Solutions
-                  </span>
-                </div>
-                <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#000000] text-white transition-transform duration-300 ${
-                    openService === 4 ? "rotate-180" : ""
-                  }`}
-                >
-                  <svg
-                    stroke="currentColor"
-                    fill="none"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
+                  {/* Service Header */}
+                  <button
+                    type="button"
+                    onClick={() => handleServiceClick(service.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={contentId}
+                    className="mx-auto flex w-full max-w-3xl cursor-pointer items-center justify-between rounded-full border border-black/50 bg-white px-5 py-5 text-left text-black transition-all duration-300 hover:border-black md:px-8"
                   >
-                    <rect
-                      x="4"
-                      y="4"
-                      width="16"
-                      height="16"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <rect x="9" y="9" width="6" height="6"></rect>
-                    <line x1="9" y1="1" x2="9" y2="4"></line>
-                    <line x1="15" y1="1" x2="15" y2="4"></line>
-                    <line x1="9" y1="20" x2="9" y2="23"></line>
-                    <line x1="15" y1="20" x2="15" y2="23"></line>
-                    <line x1="20" y1="9" x2="23" y2="9"></line>
-                    <line x1="20" y1="14" x2="23" y2="14"></line>
-                    <line x1="1" y1="9" x2="4" y2="9"></line>
-                    <line x1="1" y1="14" x2="4" y2="14"></line>
-                  </svg>
-                </span>
-              </button>
+                    <div className="flex min-w-0 items-center gap-4 md:gap-6">
+                      <span className="shrink-0 text-lg font-bold text-black md:text-xl">
+                        {service.number}
+                      </span>
 
-              {/* SERVICE CONTENT */}
-              {openService === 4 && (
-                <div className="mt-8">
-                  <div className="mx-auto max-w-2xl text-center">
-                    <p className="text-sm leading-6 text-black/60 md:text-base">
-                      Intelligent AI-powered solutions designed to automate
-                      workflows and improve business processes.
-                    </p>
-                  </div>
+                      <span className="text-base font-semibold md:text-2xl">
+                        {service.title}
+                      </span>
+                    </div>
 
-                  <div className="mx-auto mt-8 grid max-w-2xl gap-3 md:grid-cols-2">
-                    <ServiceLink title="AI Solutions" />
+                    <span
+                      className={`ml-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black text-sm font-bold text-white transition-transform duration-300 md:h-12 md:w-12 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    >
+                      {service.icon}
+                    </span>
+                  </button>
 
-                    <ServiceLink title="AI Automation" />
+                  {/* Service Content */}
+                  {isOpen && (
+                    <div id={contentId} className="mt-8">
+                      <div className="mx-auto max-w-2xl text-center">
+                        <p className="text-sm leading-6 text-black/60 md:text-base">
+                          {service.description}
+                        </p>
+                      </div>
 
-                    <ServiceLink title="AI Agents" />
-
-                    <ServiceLink title="Chatbot Development" />
-
-                    <ServiceLink title="Custom AI Applications" />
-
-                    <ServiceLink title="AI Integration" />
-                  </div>
+                      {/* Service Items */}
+                      <div className="mx-auto mt-8 grid max-w-2xl gap-3 md:grid-cols-2">
+                        {service.items.map((item) => (
+                          <ServiceLink key={item} title={item} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -324,20 +188,14 @@ function Services() {
   );
 }
 
-/* ==================================================
-   SERVICE LINK COMPONENT
-================================================== */
+/* Reusable Service Item Component */
 
 function ServiceLink({ title }) {
   return (
-    <a
-      href="#"
-      className="group flex items-center  justify-between  rounded-full border border-black/10 bg-[#f8f8f8] px-4 py-3 text-black transition-all duration-300 hover:border-black hover:bg-[#090909] hover:text-white"
-    >
-      <div className="flex items-center gap-3 ">
-        {/* Icon */}
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-black shadow-sm transition-all duration-300 group-hover:bg-[#c9f31d]">
-          🖥
+    <div className="group flex items-center justify-between rounded-full border border-black/10 bg-[#f8f8f8] px-4 py-3 text-black transition-all duration-300 hover:border-black hover:bg-[#090909] hover:text-white">
+      <div className="flex items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-black shadow-sm transition-all duration-300 group-hover:bg-[#c9f31d]">
+          ✦
         </span>
 
         <span className="text-[11px] font-bold uppercase tracking-wide">
@@ -345,11 +203,10 @@ function ServiceLink({ title }) {
         </span>
       </div>
 
-      {/* Arrow */}
       <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
         ↗
       </span>
-    </a>
+    </div>
   );
 }
 
